@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Муринский переводчик</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: auto;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    border-radius: 10px;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ddd;
+}
+
+#output {
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Русский → Муринский</h1>
+
+<textarea id="input" placeholder="Пиши текст здесь..."></textarea>
+<br>
+<button onclick="translateText()">Перевести</button>
+
+<p id="output"></p>
+</div>
+
+<script>
+function translateText() {
+    let text = document.getElementById("input").value;
+
+    // Авто-правила Муринского
+    text = text.replaceAll("я", "ч");
+    text = text.replaceAll("что", "чьо");
+    text = text.replaceAll("уже", "уде");
+    text = text.replaceAll("батя", "батч");
+    text = text.replaceAll("дед", "дод");
+    text = text.replaceAll("жена", "жинка");
+    text = text.replaceAll("кто", "кьо");
+
+    document.getElementById("output").innerText = text;
+}
+</script>
+
+</body>
+</html>
